@@ -1,0 +1,12 @@
+{
+  "name": "three-body-simulation",
+  "version": "1.0.0",
+  "description": "Three-Body Problem simulation inspired by Liu Cixin's novel",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
