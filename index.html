@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Three-Body Problem - Trisolaran Survival</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="simulation-canvas"></canvas>
+
+        <div id="era-overlay" class="stable">
+            <div id="era-indicator">
+                <span id="era-text">STABLE ERA</span>
+            </div>
+        </div>
+
+        <div id="ui-panel">
+            <div id="status-section">
+                <h2>TRISOLARAN CIVILIZATION</h2>
+
+                <div class="status-row">
+                    <span class="label">Era:</span>
+                    <span id="current-era" class="value stable">Stable</span>
+                </div>
+
+                <div class="status-row">
+                    <span class="label">Population:</span>
+                    <span id="population" class="value">1,000,000</span>
+                </div>
+
+                <div class="status-row">
+                    <span class="label">State:</span>
+                    <span id="hydration-state" class="value">Hydrated</span>
+                </div>
+
+                <div class="status-row">
+                    <span class="label">Advancement:</span>
+                    <span id="advancement" class="value">Level 1</span>
+                </div>
+
+                <div class="status-row">
+                    <span class="label">Time:</span>
+                    <span id="time-elapsed" class="value">Year 0</span>
+                </div>
+
+                <div class="status-row">
+                    <span class="label">Temperature:</span>
+                    <span id="temperature-state" class="value habitable">Habitable</span>
+                </div>
+
+                <div id="radiation-meter">
+                    <span class="label">Radiation Flux:</span>
+                    <div class="meter-bar">
+                        <div id="radiation-fill"></div>
+                    </div>
+                </div>
+
+                <div id="progress-container" class="hidden">
+                    <span id="progress-label">Dehydrating...</span>
+                    <div class="meter-bar">
+                        <div id="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="controls-section">
+                <div class="control-row">
+                    <button id="btn-play-pause" class="control-btn">
+                        <span id="play-pause-icon">▶</span>
+                    </button>
+                    <button id="btn-reset" class="control-btn">↺</button>
+                </div>
+
+                <div class="control-row speed-controls">
+                    <span class="label">Speed:</span>
+                    <button class="speed-btn" data-speed="0.5">0.5x</button>
+                    <button class="speed-btn active" data-speed="1">1x</button>
+                    <button class="speed-btn" data-speed="2">2x</button>
+                    <button class="speed-btn" data-speed="5">5x</button>
+                </div>
+
+                <button id="btn-dehydrate" class="action-btn">
+                    DEHYDRATE CIVILIZATION
+                </button>
+            </div>
+
+            <div id="sun-info">
+                <h3>System Status</h3>
+                <div class="sun-row">
+                    <span class="sun-dot sun-a"></span>
+                    <span>Sun α: <span id="sun-a-dist">--</span> AU</span>
+                </div>
+                <div class="sun-row">
+                    <span class="sun-dot sun-b"></span>
+                    <span>Sun β: <span id="sun-b-dist">--</span> AU</span>
+                </div>
+                <div class="sun-row">
+                    <span class="sun-dot sun-c"></span>
+                    <span>Sun γ: <span id="sun-c-dist">--</span> AU</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="toast-container"></div>
+
+        <div id="message-overlay" class="hidden">
+            <div id="message-box">
+                <h2 id="message-title"></h2>
+                <p id="message-text"></p>
+                <button id="message-btn">Continue</button>
+            </div>
+        </div>
+
+        <div id="game-over-overlay" class="hidden">
+            <div id="game-over-box">
+                <h1 id="game-over-title"></h1>
+                <p id="game-over-text"></p>
+                <div id="final-stats"></div>
+                <button id="restart-btn">Begin New Civilization</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/physics.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
